@@ -1,0 +1,77 @@
+variable,modalite,code,effectif,taux_diabete
+HighBP,Non,0,144851,6.04
+HighBP,Oui,1,108829,24.45
+HighChol,Non,0,146089,7.98
+HighChol,Oui,1,107591,22.01
+CholCheck,Non,0,9470,2.54
+CholCheck,Oui,1,244210,14.37
+BMI,"<18,5 maigreur","<18,5 maigreur",3127,5.4
+BMI,"18,5-24,9 normal","18,5-24,9 normal",68953,5.7
+BMI,"25-29,9 surpoids","25-29,9 surpoids",93749,11.4
+BMI,"30-34,9 obésité I","30-34,9 obésité I",53451,19.23
+BMI,"35-39,9 obésité II","35-39,9 obésité II",20663,27.44
+BMI,≥40 obésité III,≥40 obésité III,13737,33.54
+Smoker,Non,0,141257,12.06
+Smoker,Oui,1,112423,16.29
+Stroke,Non,0,243388,13.18
+Stroke,Oui,1,10292,31.75
+HeartDiseaseorAttack,Non,0,229787,11.95
+HeartDiseaseorAttack,Oui,1,23893,32.97
+PhysActivity,Non,0,61760,21.14
+PhysActivity,Oui,1,191920,11.61
+Fruits,Non,0,92782,15.79
+Fruits,Oui,1,160898,12.86
+Veggies,Non,0,47839,18.0
+Veggies,Oui,1,205841,12.99
+HvyAlcoholConsump,Non,0,239424,14.42
+HvyAlcoholConsump,Oui,1,14256,5.84
+AnyHealthcare,Non,0,12417,11.45
+AnyHealthcare,Oui,1,241263,14.06
+NoDocbcCost,Non,0,232326,13.6
+NoDocbcCost,Oui,1,21354,17.52
+GenHlth,Excellente,1,45299,2.52
+GenHlth,Très bonne,2,89084,7.16
+GenHlth,Bonne,3,75646,17.79
+GenHlth,Passable,4,31570,31.01
+GenHlth,Mauvaise,5,12081,37.89
+MentHlth,0 j,0 j,175680,13.32
+MentHlth,1-5 j,1-5 j,41792,11.86
+MentHlth,6-14 j,6-14 j,12838,15.83
+MentHlth,15-29 j,15-29 j,11282,19.38
+MentHlth,30 j,30 j,12088,22.9
+PhysHlth,0 j,0 j,160052,10.46
+PhysHlth,1-5 j,1-5 j,46811,14.06
+PhysHlth,6-14 j,6-14 j,15744,19.94
+PhysHlth,15-29 j,15-29 j,11673,27.05
+PhysHlth,30 j,30 j,19400,29.52
+DiffWalk,Non,0,211005,10.53
+DiffWalk,Oui,1,42675,30.75
+Sex,Femme,0,141974,12.97
+Sex,Homme,1,111706,15.16
+Age,18-24 ans,1,5700,1.37
+Age,25-29 ans,2,7598,1.84
+Age,30-34 ans,3,11123,2.82
+Age,35-39 ans,4,13823,4.53
+Age,40-44 ans,5,16157,6.5
+Age,45-49 ans,6,19819,8.79
+Age,50-54 ans,7,26314,11.74
+Age,55-59 ans,8,30832,13.83
+Age,60-64 ans,9,33244,17.25
+Age,65-69 ans,10,32194,20.37
+Age,70-74 ans,11,23533,21.85
+Age,75-79 ans,12,15980,21.3
+Age,80 ans et plus,13,17363,18.48
+Education,Jamais scolarisé ou maternelle uniquement,1,174,27.01
+Education,Primaire (années 1 à 8),2,4043,29.26
+Education,Secondaire incomplet (années 9 à 11),3,9478,24.22
+Education,Diplôme de fin de secondaire (année 12 ou GED),4,62750,17.64
+Education,Études supérieures 1 à 3 ans (université ou technique),5,69910,14.81
+Education,Études supérieures 4 ans ou plus (licence et au-delà),6,107325,9.69
+Income,Moins de 10 000 $,1,9811,24.29
+Income,10 000 à 14 999 $,2,11783,26.19
+Income,15 000 à 19 999 $,3,15994,22.31
+Income,20 000 à 24 999 $,4,20135,20.13
+Income,25 000 à 34 999 $,5,25883,17.4
+Income,35 000 à 49 999 $,6,36470,14.51
+Income,50 000 à 74 999 $,7,43219,12.18
+Income,75 000 $ ou plus,8,90385,7.96

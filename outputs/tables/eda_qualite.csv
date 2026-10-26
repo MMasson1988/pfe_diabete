@@ -1,0 +1,11 @@
+,valeur
+n_lignes,253680.0
+n_colonnes,22.0
+valeurs_manquantes,0.0
+doublons,24206.0
+part_doublons,0.09541942604856513
+taux_diabete_lignes_dupliquees,0.0135
+n_non_diabetiques,218334.0
+n_diabetiques,35346.0
+prevalence,0.13933301797540207
+ratio_desequilibre,6.177049736886777

@@ -1,0 +1,18 @@
+{
+  "n_questions": 8,
+  "k_tolerance": 8,
+  "auc_pr_max": 0.43577174334952734,
+  "auc_pr_choisi": 0.4273494504339195,
+  "auc_roc_choisi": 0.8257147897401352,
+  "perte_auc_pr": 0.008422292915607865,
+  "variables": [
+    "HighBP",
+    "HighChol",
+    "CholCheck",
+    "BMI",
+    "HvyAlcoholConsump",
+    "GenHlth",
+    "Sex",
+    "Age"
+  ]
+}

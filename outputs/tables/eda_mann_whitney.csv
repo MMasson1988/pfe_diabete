@@ -1,0 +1,4 @@
+variable,mediane_diabete,mediane_non_diabete,moyenne_diabete,moyenne_non_diabete,U,p_valeur,effet_rang_biserial
+BMI,31.0,27.0,31.94,27.81,5311898347.5,0.0,0.3766
+MentHlth,0.0,0.0,4.46,2.98,4069109912.5,1.750549040620507e-90,0.0546
+PhysHlth,1.0,0.0,7.95,3.64,4730776407.0,0.0,0.226

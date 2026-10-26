@@ -1,0 +1,9 @@
+# Dépendances minimales de l'application (Streamlit Community Cloud / Hugging Face Spaces).
+# Les versions de scikit-learn, imbalanced-learn et lightgbm DOIVENT être identiques à celles
+# qui ont servi à entraîner le modèle (voir models/metadata.json -> "versions").
+streamlit>=1.40
+pandas>=2.2
+scikit-learn==1.9.1
+imbalanced-learn==0.14.2
+lightgbm==4.7.0
+joblib>=1.4

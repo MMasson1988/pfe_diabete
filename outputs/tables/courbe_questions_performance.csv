@@ -1,0 +1,22 @@
+n_questions,auc_pr,auc_pr_et,auc_roc,auc_roc_et,variables,retiree_ensuite
+21,0.4349,0.0067,0.8302,0.0018,"HighBP, HighChol, CholCheck, BMI, Smoker, Stroke, HeartDiseaseorAttack, PhysActivity, Fruits, Veggies, HvyAlcoholConsump, AnyHealthcare, NoDocbcCost, GenHlth, MentHlth, PhysHlth, DiffWalk, Sex, Age, Education, Income",MentHlth
+20,0.4355,0.0072,0.8301,0.0018,"HighBP, HighChol, CholCheck, BMI, Smoker, Stroke, HeartDiseaseorAttack, PhysActivity, Fruits, Veggies, HvyAlcoholConsump, AnyHealthcare, NoDocbcCost, GenHlth, PhysHlth, DiffWalk, Sex, Age, Education, Income",AnyHealthcare
+19,0.4358,0.0067,0.83,0.0017,"HighBP, HighChol, CholCheck, BMI, Smoker, Stroke, HeartDiseaseorAttack, PhysActivity, Fruits, Veggies, HvyAlcoholConsump, NoDocbcCost, GenHlth, PhysHlth, DiffWalk, Sex, Age, Education, Income",Fruits
+18,0.4348,0.0071,0.8298,0.0017,"HighBP, HighChol, CholCheck, BMI, Smoker, Stroke, HeartDiseaseorAttack, PhysActivity, Veggies, HvyAlcoholConsump, NoDocbcCost, GenHlth, PhysHlth, DiffWalk, Sex, Age, Education, Income",Veggies
+17,0.4352,0.0075,0.8298,0.0019,"HighBP, HighChol, CholCheck, BMI, Smoker, Stroke, HeartDiseaseorAttack, PhysActivity, HvyAlcoholConsump, NoDocbcCost, GenHlth, PhysHlth, DiffWalk, Sex, Age, Education, Income",PhysHlth
+16,0.435,0.0071,0.8299,0.0019,"HighBP, HighChol, CholCheck, BMI, Smoker, Stroke, HeartDiseaseorAttack, PhysActivity, HvyAlcoholConsump, NoDocbcCost, GenHlth, DiffWalk, Sex, Age, Education, Income",Smoker
+15,0.4343,0.0065,0.8295,0.0017,"HighBP, HighChol, CholCheck, BMI, Stroke, HeartDiseaseorAttack, PhysActivity, HvyAlcoholConsump, NoDocbcCost, GenHlth, DiffWalk, Sex, Age, Education, Income",DiffWalk
+14,0.4336,0.0061,0.8294,0.0019,"HighBP, HighChol, CholCheck, BMI, Stroke, HeartDiseaseorAttack, PhysActivity, HvyAlcoholConsump, NoDocbcCost, GenHlth, Sex, Age, Education, Income",PhysActivity
+13,0.4332,0.0064,0.8293,0.0019,"HighBP, HighChol, CholCheck, BMI, Stroke, HeartDiseaseorAttack, HvyAlcoholConsump, NoDocbcCost, GenHlth, Sex, Age, Education, Income",Education
+12,0.4325,0.0067,0.8289,0.0018,"HighBP, HighChol, CholCheck, BMI, Stroke, HeartDiseaseorAttack, HvyAlcoholConsump, NoDocbcCost, GenHlth, Sex, Age, Income",NoDocbcCost
+11,0.4317,0.0068,0.8288,0.0019,"HighBP, HighChol, CholCheck, BMI, Stroke, HeartDiseaseorAttack, HvyAlcoholConsump, GenHlth, Sex, Age, Income",Stroke
+10,0.4318,0.006,0.8286,0.0017,"HighBP, HighChol, CholCheck, BMI, HeartDiseaseorAttack, HvyAlcoholConsump, GenHlth, Sex, Age, Income",HeartDiseaseorAttack
+9,0.4295,0.0074,0.8275,0.0021,"HighBP, HighChol, CholCheck, BMI, HvyAlcoholConsump, GenHlth, Sex, Age, Income",Income
+8,0.4273,0.0077,0.8257,0.0021,"HighBP, HighChol, CholCheck, BMI, HvyAlcoholConsump, GenHlth, Sex, Age",CholCheck
+7,0.4257,0.0078,0.8242,0.002,"HighBP, HighChol, BMI, HvyAlcoholConsump, GenHlth, Sex, Age",Sex
+6,0.4236,0.0077,0.8225,0.0021,"HighBP, HighChol, BMI, HvyAlcoholConsump, GenHlth, Age",HvyAlcoholConsump
+5,0.4199,0.0074,0.8209,0.0022,"HighBP, HighChol, BMI, GenHlth, Age",HighBP
+4,0.4073,0.007,0.8131,0.0023,"HighChol, BMI, GenHlth, Age",HighChol
+3,0.3899,0.0054,0.8055,0.0029,"BMI, GenHlth, Age",Age
+2,0.3445,0.0044,0.7704,0.0038,"BMI, GenHlth",BMI
+1,0.2635,0.0019,0.7306,0.0022,GenHlth,GenHlth

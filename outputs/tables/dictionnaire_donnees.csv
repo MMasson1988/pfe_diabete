@@ -1,0 +1,23 @@
+variable,signification,type,codage,question,simplicite,min,max,n_modalites
+Diabetes_binary,Statut diabétique (variable cible),binaire,0 = Pas de diabète ; 1 = Prédiabète ou diabète,—,—,0,1,2
+HighBP,Hypertension artérielle,binaire,0 = Non ; 1 = Oui,Un professionnel de santé vous a-t-il déjà dit que vous aviez une tension artérielle élevée ?,diagnostic antérieur,0,1,2
+HighChol,Cholestérol élevé,binaire,0 = Non ; 1 = Oui,Un professionnel de santé vous a-t-il déjà dit que votre cholestérol était élevé ?,diagnostic antérieur,0,1,2
+CholCheck,Contrôle du cholestérol dans les 5 dernières années,binaire,0 = Non ; 1 = Oui,Avez-vous fait contrôler votre cholestérol au cours des 5 dernières années ?,auto-déclarable,0,1,2
+BMI,Indice de masse corporelle (IMC),continue,"kg/m², entier (12 à 98 dans les données) ; calculé à partir du poids et de la taille",Quels sont votre poids (kg) et votre taille (cm) ?,auto-déclarable,12,98,84
+Smoker,Fumeur (au moins 100 cigarettes au cours de la vie),binaire,0 = Non ; 1 = Oui,Avez-vous fumé au moins 100 cigarettes (5 paquets) dans toute votre vie ?,auto-déclarable,0,1,2
+Stroke,Antécédent d'AVC,binaire,0 = Non ; 1 = Oui,Vous a-t-on déjà dit que vous aviez eu un accident vasculaire cérébral (AVC) ?,diagnostic antérieur,0,1,2
+HeartDiseaseorAttack,Maladie coronarienne ou infarctus,binaire,0 = Non ; 1 = Oui,Avez-vous déjà eu une maladie coronarienne ou un infarctus du myocarde ?,diagnostic antérieur,0,1,2
+PhysActivity,"Activité physique (30 derniers jours, hors travail)",binaire,0 = Non ; 1 = Oui,"Au cours des 30 derniers jours, avez-vous pratiqué une activité physique ou un sport en dehors de votre travail ?",auto-déclarable,0,1,2
+Fruits,Consommation de fruits au moins une fois par jour,binaire,0 = Non ; 1 = Oui,Mangez-vous des fruits au moins une fois par jour ?,auto-déclarable,0,1,2
+Veggies,Consommation de légumes au moins une fois par jour,binaire,0 = Non ; 1 = Oui,Mangez-vous des légumes au moins une fois par jour ?,auto-déclarable,0,1,2
+HvyAlcoholConsump,Forte consommation d'alcool,binaire,0 = Non ; 1 = Oui,Buvez-vous plus de 14 verres d'alcool par semaine (homme) ou plus de 7 (femme) ?,auto-déclarable,0,1,2
+AnyHealthcare,"Couverture santé (assurance, plan prépayé…)",binaire,0 = Non ; 1 = Oui,Avez-vous une forme quelconque de couverture santé ?,auto-déclarable,0,1,2
+NoDocbcCost,Renoncement au médecin pour raison de coût (12 derniers mois),binaire,0 = Non ; 1 = Oui,"Au cours des 12 derniers mois, avez-vous renoncé à voir un médecin à cause du coût ?",auto-déclarable,0,1,2
+GenHlth,État de santé général perçu,ordinale,1 = Excellente ; 2 = Très bonne ; 3 = Bonne ; 4 = Passable ; 5 = Mauvaise,"Diriez-vous qu'en général votre santé est : excellente, très bonne, bonne, passable ou mauvaise ?",auto-déclarable,1,5,5
+MentHlth,Jours de mauvaise santé mentale (30 derniers jours),continue,"Nombre de jours, de 0 à 30","Au cours des 30 derniers jours, combien de jours votre santé mentale (stress, déprime, émotions) n'a-t-elle pas été bonne ?",auto-déclarable,0,30,31
+PhysHlth,Jours de mauvaise santé physique (30 derniers jours),continue,"Nombre de jours, de 0 à 30","Au cours des 30 derniers jours, combien de jours votre santé physique (maladie, blessure) n'a-t-elle pas été bonne ?",auto-déclarable,0,30,31
+DiffWalk,Difficulté sérieuse à marcher ou monter des escaliers,binaire,0 = Non ; 1 = Oui,Avez-vous de sérieuses difficultés à marcher ou à monter des escaliers ?,auto-déclarable,0,1,2
+Sex,Sexe,binaire,0 = Femme ; 1 = Homme,Quel est votre sexe ?,auto-déclarable,0,1,2
+Age,Tranche d'âge (13 catégories de 5 ans),ordinale,1 = 18-24 ans ; 2 = 25-29 ans ; 3 = 30-34 ans ; 4 = 35-39 ans ; 5 = 40-44 ans ; 6 = 45-49 ans ; 7 = 50-54 ans ; 8 = 55-59 ans ; 9 = 60-64 ans ; 10 = 65-69 ans ; 11 = 70-74 ans ; 12 = 75-79 ans ; 13 = 80 ans et plus,Quel âge avez-vous ?,auto-déclarable,1,13,13
+Education,Niveau d'études le plus élevé atteint,ordinale,1 = Jamais scolarisé ou maternelle uniquement ; 2 = Primaire (années 1 à 8) ; 3 = Secondaire incomplet (années 9 à 11) ; 4 = Diplôme de fin de secondaire (année 12 ou GED) ; 5 = Études supérieures 1 à 3 ans (université ou technique) ; 6 = Études supérieures 4 ans ou plus (licence et au-delà),Quel est le plus haut niveau d'études que vous avez atteint ?,auto-déclarable,1,6,6
+Income,"Revenu annuel du ménage (USD, 2015)",ordinale,1 = Moins de 10 000 $ ; 2 = 10 000 à 14 999 $ ; 3 = 15 000 à 19 999 $ ; 4 = 20 000 à 24 999 $ ; 5 = 25 000 à 34 999 $ ; 6 = 35 000 à 49 999 $ ; 7 = 50 000 à 74 999 $ ; 8 = 75 000 $ ou plus,Quel est le revenu annuel de votre ménage ?,auto-déclarable,1,8,8

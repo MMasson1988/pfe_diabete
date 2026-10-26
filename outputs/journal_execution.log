@@ -1,0 +1,51 @@
+Entraînement : 202 944 | Test : 50 736 (mis de côté)
+
+[Phase 1] Données et dictionnaire
+  253 680 observations  21 variables explicatives
+
+[Phase 2] Analyse exploratoire
+  253,680 lignes, 0 manquantes, 24,206 doublons (9.5 %), prévalence 13.93 %
+
+[Phases 3-4] Rééquilibrage et modélisation (validation croisée stratifiée)
+  Régression logistique  | aucune               | AUC PR 0.4076 | rappel 0.158 | précision 0.539 | 1 s
+  Régression logistique  | ponderation          | AUC PR 0.4060 | rappel 0.766 | précision 0.312 | 1 s
+  Régression logistique  | sous_echantillonnage | AUC PR 0.4060 | rappel 0.767 | précision 0.312 | 1 s
+  Régression logistique  | smote                | AUC PR 0.3434 | rappel 0.683 | précision 0.290 | 34 s
+  Forêt aléatoire        | aucune               | AUC PR 0.4327 | rappel 0.107 | précision 0.619 | 42 s
+  Forêt aléatoire        | ponderation          | AUC PR 0.4309 | rappel 0.749 | précision 0.324 | 42 s
+  Forêt aléatoire        | sous_echantillonnage | AUC PR 0.4281 | rappel 0.791 | précision 0.303 | 12 s
+  Forêt aléatoire        | smote                | AUC PR 0.3520 | rappel 0.705 | précision 0.304 | 106 s
+  LightGBM               | aucune               | AUC PR 0.4355 | rappel 0.168 | précision 0.578 | 19 s
+  LightGBM               | ponderation          | AUC PR 0.4359 | rappel 0.788 | précision 0.310 | 19 s
+  LightGBM               | sous_echantillonnage | AUC PR 0.4281 | rappel 0.798 | précision 0.305 | 9 s
+  LightGBM               | smote                | AUC PR 0.3333 | rappel 0.676 | précision 0.291 | 70 s
+  → retenu : LightGBM + ponderation (AUC PR 0.4359)
+
+[Phase 5] Réduction du questionnaire
+  21 questions | AUC PR 0.4349 | AUC ROC 0.8302 | prochaine retirée : MentHlth
+  20 questions | AUC PR 0.4355 | AUC ROC 0.8301 | prochaine retirée : AnyHealthcare
+  19 questions | AUC PR 0.4358 | AUC ROC 0.8300 | prochaine retirée : Fruits
+  18 questions | AUC PR 0.4348 | AUC ROC 0.8298 | prochaine retirée : Veggies
+  17 questions | AUC PR 0.4352 | AUC ROC 0.8298 | prochaine retirée : PhysHlth
+  16 questions | AUC PR 0.4350 | AUC ROC 0.8299 | prochaine retirée : Smoker
+  15 questions | AUC PR 0.4343 | AUC ROC 0.8295 | prochaine retirée : DiffWalk
+  14 questions | AUC PR 0.4336 | AUC ROC 0.8294 | prochaine retirée : PhysActivity
+  13 questions | AUC PR 0.4332 | AUC ROC 0.8293 | prochaine retirée : Education
+  12 questions | AUC PR 0.4325 | AUC ROC 0.8289 | prochaine retirée : NoDocbcCost
+  11 questions | AUC PR 0.4317 | AUC ROC 0.8288 | prochaine retirée : Stroke
+  10 questions | AUC PR 0.4318 | AUC ROC 0.8286 | prochaine retirée : HeartDiseaseorAttack
+   9 questions | AUC PR 0.4295 | AUC ROC 0.8275 | prochaine retirée : Income
+   8 questions | AUC PR 0.4273 | AUC ROC 0.8257 | prochaine retirée : CholCheck
+   7 questions | AUC PR 0.4257 | AUC ROC 0.8242 | prochaine retirée : Sex
+   6 questions | AUC PR 0.4236 | AUC ROC 0.8225 | prochaine retirée : HvyAlcoholConsump
+   5 questions | AUC PR 0.4199 | AUC ROC 0.8209 | prochaine retirée : HighBP
+   4 questions | AUC PR 0.4073 | AUC ROC 0.8131 | prochaine retirée : HighChol
+   3 questions | AUC PR 0.3899 | AUC ROC 0.8055 | prochaine retirée : Age
+   2 questions | AUC PR 0.3445 | AUC ROC 0.7704 | prochaine retirée : BMI
+   1 questions | AUC PR 0.2635 | AUC ROC 0.7306 | prochaine retirée : GenHlth
+  → 8 questions : HighBP, HighChol, CholCheck, BMI, HvyAlcoholConsump, GenHlth, Sex, Age
+
+[Phase 6] Seuil et évaluation finale
+  Seuil 0.494 → test : rappel 0.799, précision 0.299, AUC PR 0.414, AUC ROC 0.823
+
+Terminé en 12.4 min. Résultats : /home/claude/pfe/pfe_diabete/outputs

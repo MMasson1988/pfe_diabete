@@ -1,0 +1,6 @@
+{
+  "modele": "lightgbm",
+  "strategie": "ponderation",
+  "auc_pr": 0.43593514647723247,
+  "auc_roc": 0.8307301281492073
+}

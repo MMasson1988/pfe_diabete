@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-25T16:02:00",
+  "modele": "lightgbm",
+  "modele_libelle": "LightGBM",
+  "strategie": "ponderation",
+  "strategie_libelle": "Pondération des classes",
+  "variables": [
+    "HighBP",
+    "HighChol",
+    "CholCheck",
+    "BMI",
+    "HvyAlcoholConsump",
+    "GenHlth",
+    "Sex",
+    "Age"
+  ],
+  "seuil": 0.49407848963987944,
+  "choix_seuil": {
+    "seuil": 0.49407848963987944,
+    "rappel_oof": 0.8000141457721823,
+    "precision_oof": 0.29894809176445714,
+    "seuil_f2": 0.4437523612867007,
+    "rappel_f2": 0.8404003253527602,
+    "precision_f2": 0.2813206586720017,
+    "rappel_cible": 0.8
+  },
+  "metriques_test": {
+    "seuil": 0.49407848963987944,
+    "VP": 5647,
+    "FP": 13247,
+    "FN": 1422,
+    "VN": 30420,
+    "rappel": 0.798840005658509,
+    "precision": 0.29887795067217104,
+    "specificite": 0.6966359035427211,
+    "f1": 0.4350036590532681,
+    "f2": 0.5985796056815773,
+    "auc_roc": 0.8225610388072389,
+    "auc_pr": 0.41429940535049276,
+    "prevalence": 0.13932907600126143,
+    "taux_positifs_predits": 0.37239829706717126
+  },
+  "metriques_test_seuil_05": {
+    "seuil": 0.5,
+    "VP": 5598,
+    "FP": 12972,
+    "FN": 1471,
+    "VN": 30695,
+    "rappel": 0.7919083321544773,
+    "precision": 0.301453957996769,
+    "specificite": 0.7029335653926306,
+    "f1": 0.4366784976013105,
+    "f2": 0.5974896469282329,
+    "auc_roc": 0.8225610388072389,
+    "auc_pr": 0.41429940535049276,
+    "prevalence": 0.13932907600126143,
+    "taux_positifs_predits": 0.3660122989593188
+  },
+  "n_entrainement": 202944,
+  "n_test": 50736,
+  "mode_echantillon": false,
+  "versions": {
+    "scikit_learn": "1.9.1",
+    "imbalanced_learn": "0.14.2",
+    "lightgbm": "4.7.0"
+  }
+}

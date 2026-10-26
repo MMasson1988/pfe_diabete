@@ -1,0 +1,22 @@
+variable,importance_permutation,et_permutation,shap_moy_abs,rang_permutation,rang_shap,rang_moyen,simplicite
+GenHlth,0.06951,0.00421,0.67913,2.0,1.0,1.5,auto-déclarable
+BMI,0.08196,0.00581,0.45095,1.0,4.0,2.5,auto-déclarable
+Age,0.03796,0.00271,0.4699,3.0,3.0,3.0,auto-déclarable
+HighBP,0.0295,0.00417,0.50419,4.0,2.0,3.0,diagnostic antérieur
+HighChol,0.02926,0.00342,0.30958,5.0,5.0,5.0,diagnostic antérieur
+Income,0.00578,0.00094,0.16498,6.0,6.0,6.0,auto-déclarable
+Sex,0.00456,0.00099,0.15254,8.0,7.0,7.5,auto-déclarable
+HvyAlcoholConsump,0.00553,0.00162,0.06966,7.0,10.0,8.5,auto-déclarable
+CholCheck,0.00378,0.00169,0.12447,9.0,8.0,8.5,auto-déclarable
+HeartDiseaseorAttack,0.0026,0.00084,0.06225,10.0,11.0,10.5,diagnostic antérieur
+Education,0.00245,0.00021,0.05989,11.0,12.0,11.5,auto-déclarable
+MentHlth,0.00065,0.00064,0.08793,16.0,9.0,12.5,auto-déclarable
+PhysHlth,0.00175,0.00063,0.03021,12.0,14.0,13.0,auto-déclarable
+DiffWalk,0.0011,0.00056,0.04817,14.0,13.0,13.5,auto-déclarable
+Smoker,0.00113,0.0005,0.01784,13.0,18.0,15.5,auto-déclarable
+Stroke,0.00078,0.00035,0.01861,15.0,17.0,16.0,diagnostic antérieur
+Fruits,0.00053,0.0003,0.02599,18.0,15.0,16.5,auto-déclarable
+PhysActivity,0.00033,0.00061,0.02009,20.0,16.0,18.0,auto-déclarable
+Veggies,0.00056,0.0004,0.01046,17.0,20.0,18.5,auto-déclarable
+NoDocbcCost,0.00053,0.00029,0.0068,19.0,21.0,20.0,auto-déclarable
+AnyHealthcare,-0.00055,0.00064,0.01331,21.0,19.0,20.0,auto-déclarable
