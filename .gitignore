@@ -5,5 +5,3 @@ __pycache__/
 .env
 .venv
 
-# Données brutes (téléchargées automatiquement par diabete/data.py)
-data/
