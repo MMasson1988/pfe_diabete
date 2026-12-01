@@ -1,0 +1,49 @@
+# Vérification automatique du projet à chaque envoi sur GitHub (push) et à chaque pull request.
+# Elle installe les dépendances, compile tout le code Python, importe chaque module du package
+# diabete, construit les 12 pipelines (3 modèles x 4 stratégies) et lit l'aide de main.py.
+# Elle n'exécute PAS le pipeline complet : les données (data/) ne sont pas dans le dépôt et
+# l'exécution réécrirait le modèle final.
+name: Vérification du projet
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.11 (même version que l'environnement du projet)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Compiler tout le code Python (erreurs de syntaxe)
+        run: python -m compileall -q main.py diabete app docs
+
+      - name: Importer les modules et construire les 12 pipelines
+        run: |
+          python - <<'EOF'
+          import diabete.config, diabete.data, diabete.eda, diabete.plotting
+          import diabete.modeling, diabete.reduction, diabete.evaluation
+          from diabete.modeling import MODELS, STRATEGIES, make_pipeline
+          for modele in MODELS:
+              for strategie in STRATEGIES:
+                  make_pipeline(modele, strategie)
+          print(f"{len(MODELS) * len(STRATEGIES)} pipelines construits")
+          EOF
+
+      - name: Vérifier la ligne de commande de main.py
+        run: python main.py --help
