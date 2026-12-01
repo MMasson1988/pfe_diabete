@@ -4,6 +4,12 @@ Génère les deux PDF du projet à partir des résultats du pipeline :
   - docs/Documentation_technique.pdf        (documentation du code et des résultats)
 
 Usage : python docs/generer_pdf.py     (après python main.py)
+
+Le PDF est construit avec ReportLab, et plus précisément sa couche « platypus » (PLATYPUS =
+Page Layout and Typography Using Scripts). Principe : on ne dessine pas page par page ; on
+remplit une liste Python appelée « story » avec des blocs (Paragraph, Table, Image, Spacer,
+PageBreak…), puis SimpleDocTemplate.build(story) les répartit automatiquement sur les pages.
+Les chiffres et figures viennent des fichiers écrits par main.py (outputs/ et models/).
 """
 from __future__ import annotations
 
@@ -22,6 +28,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, Preformatted,
                                 SimpleDocTemplate, Spacer, Table, TableStyle)
 
+# Racine du projet ajoutée à sys.path pour importer le paquet diabete/ (paramètres, libellés)
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from diabete import config as C  # noqa: E402
@@ -31,6 +38,11 @@ DOCS = ROOT / "docs"
 FIG, TAB, OUT, MOD = C.FIG_DIR, C.TAB_DIR, C.OUT_DIR, C.MODEL_DIR
 
 # ----------------------------------------------------------------------------- polices
+# Les polices standard du PDF (Helvetica…) ne contiennent pas tous les symboles utilisés
+# (≥, ρ, χ², ①…). On enregistre donc des polices TrueType DejaVu sous des noms courts
+# (DV, DV-B, DV-I, DV-M), puis on déclare la famille « DV » pour que <b> et <i> dans un
+# Paragraph basculent automatiquement vers la version grasse ou italique.
+# Attention : le dossier ci-dessous est un chemin Linux ; ailleurs l'enregistrement échoue.
 FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
 for name, f in [("DV", "DejaVuSans.ttf"), ("DV-B", "DejaVuSans-Bold.ttf"),
                 ("DV-I", "DejaVuSans-Oblique.ttf"), ("DV-M", "DejaVuSansMono.ttf")]:
@@ -40,6 +52,7 @@ for name, f in [("DV", "DejaVuSans.ttf"), ("DV-B", "DejaVuSans-Bold.ttf"),
         pass
 pdfmetrics.registerFontFamily("DV", normal="DV", bold="DV-B", italic="DV-I", boldItalic="DV-B")
 
+# Palette commune aux deux documents (mêmes couleurs que les figures du projet)
 BLUE = colors.HexColor("#2a78d6")
 NAVY = colors.HexColor("#173f6e")
 ORANGE = colors.HexColor("#eb6834")
@@ -47,6 +60,11 @@ LIGHT = colors.HexColor("#eef4fb")
 GRAYL = colors.HexColor("#f3f2ef")
 INK2 = colors.HexColor("#52514e")
 
+# Styles de paragraphe : un ParagraphStyle fixe police, taille (fontSize), interligne
+# (leading), couleur, alignement et espacements. On les range dans un dictionnaire S pour les
+# appeler par un nom court (S["h1"], S["body"]…). keepWithNext=1 empêche un titre de rester
+# seul en bas de page. getSampleStyleSheet() fournit les styles par défaut de ReportLab
+# (non utilisés ensuite ici).
 ss = getSampleStyleSheet()
 S = {
     "title": ParagraphStyle("t", fontName="DV-B", fontSize=22, leading=27, textColor=NAVY,
@@ -73,25 +91,44 @@ S = {
 }
 
 
+# ----------------------------------------------------------------------------- briques
 def P(t, s="body"):
+    """Crée un paragraphe avec le style nommé s.
+
+    Le texte accepte un mini-HTML propre à ReportLab : <b>, <i>, <br/>, <font name=...>,
+    <super>. Un « & » littéral doit donc s'écrire &amp;.
+    """
     return Paragraph(t, S[s])
 
 
 def bullets(items, s="bullet"):
+    """Transforme une liste de chaînes en liste de paragraphes à puce (à ajouter à la story)."""
     return [Paragraph(i, S[s], bulletText="•") for i in items]
 
 
 def code(t):
+    """Bloc de code en police à chasse fixe (Preformatted garde espaces et retours à la ligne)."""
     return Preformatted(t.strip("\n"), S["code"])
 
 
 def table(data, widths, header=True, zebra=True, font=7.8, align_left=True):
+    """Construit un tableau mis en forme à partir d'une liste de lignes.
+
+    data : liste de lignes (la première est l'en-tête si header=True) ; widths : largeur de
+    chaque colonne ; zebra : une ligne sur deux grisée ; font : taille du texte des cellules.
+    Le paramètre align_left n'est pas utilisé dans le corps de la fonction.
+    """
+    # Chaque chaîne devient un Paragraph : c'est ce qui permet le retour à la ligne automatique
+    # dans une cellule (une simple chaîne resterait sur une seule ligne et déborderait).
     rows = []
     for i, r in enumerate(data):
         st = S["smallb"] if (header and i == 0) else ParagraphStyle(
             "cell", parent=S["small"], fontSize=font, leading=font * 1.3)
         rows.append([c if not isinstance(c, str) else Paragraph(c, st) for c in r])
+    # repeatRows=1 : l'en-tête est répété en haut de chaque page si le tableau est coupé.
     t = Table(rows, colWidths=widths, repeatRows=1 if header else 0)
+    # TableStyle : liste de commandes (NOM, (col, ligne) de début, (col, ligne) de fin, valeur).
+    # Les indices négatifs comptent depuis la fin : (-1, -1) = dernière cellule.
     style = [("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
              ("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#c9c8c3")),
              ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
@@ -107,6 +144,12 @@ def table(data, widths, header=True, zebra=True, font=7.8, align_left=True):
 
 
 def figure(path: Path, width, caption=None):
+    """Insère une image PNG à la largeur voulue, avec une légende facultative.
+
+    La hauteur est calculée pour garder les proportions de l'image. KeepTogether évite que
+    l'image et sa légende soient séparées par un saut de page. Si la figure n'existe pas
+    encore, un message remplace l'image au lieu de faire échouer la génération.
+    """
     if not path.exists():
         return [P(f"<i>[Figure absente : {path.name} — lancez python main.py]</i>")]
     from reportlab.lib.utils import ImageReader
@@ -119,7 +162,15 @@ def figure(path: Path, width, caption=None):
 
 
 def footer(title):
+    """Renvoie une fonction qui dessine le pied de page et le filet du haut de chaque page.
+
+    ReportLab appelle cette fonction après la mise en page de chaque page ; elle dessine
+    directement sur le « canvas » (couche bas niveau), en coordonnées mesurées depuis le coin
+    inférieur gauche de la page. La fermeture (fonction dans une fonction) permet de
+    mémoriser le titre du document.
+    """
     def _f(canvas, doc):
+        # saveState / restoreState : on modifie police et couleurs sans perturber la suite
         canvas.saveState()
         canvas.setFont("DV", 7.5)
         canvas.setFillColor(INK2)
@@ -134,6 +185,11 @@ def footer(title):
 
 
 def cover(title, subtitle, extra):
+    """Construit la page de garde : titres centrés, tableau d'informations, saut de page.
+
+    extra : lignes supplémentaires [libellé, valeur] ajoutées au tableau (version, suivi…).
+    Renvoie une liste de blocs platypus qui sert de début de story.
+    """
     story = [Spacer(1, 3.2 * cm),
              P("Licence 3 — Intelligence Artificielle &amp; Data Mining", "subtitle"),
              P("École Supérieure d'Infotronique d'Haïti (ESIH) — Université Mohammed Premier (UMP), Oujda",
@@ -168,6 +224,11 @@ PHASES = [
 
 
 def gantt():
+    """Diagramme de Gantt sous forme de tableau : une ligne par phase, une colonne par semaine.
+
+    Les cellules des semaines actives sont simplement colorées (bleu pour les phases
+    techniques, orange pour la rédaction du mémoire).
+    """
     head = ["Ph.", "Activité"] + WEEKS + ["Livrable"]
     rows = [head]
     for ph, lab, wks, liv in PHASES:
@@ -181,6 +242,8 @@ def gantt():
     style = [("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#c9c8c3")),
              ("BACKGROUND", (0, 0), (-1, 0), NAVY), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
              ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]
+    # Ligne i = phase i (la ligne 0 est l'en-tête). Semaine wk -> colonne 1 + wk, car les
+    # colonnes 0 et 1 sont « Ph. » et « Activité » (S1 est donc en colonne 2).
     for i, (ph, _, wks, _) in enumerate(PHASES, 1):
         col = ORANGE if ph in ("8",) else BLUE
         for wk in wks:
@@ -192,10 +255,18 @@ def gantt():
 
 
 def build_pas():
+    """Génère docs/PAS_Diabete_silencieux.pdf (A4 paysage) et renvoie son chemin.
+
+    Le contenu est fixe (objectifs, Gantt, plan d'action, jalons, risques) : il ne dépend
+    pas des résultats du pipeline.
+    """
     out = DOCS / "PAS_Diabete_silencieux.pdf"
+    # SimpleDocTemplate : gabarit d'une colonne de texte entre les marges ; landscape(A4)
+    # inverse largeur et hauteur de la page A4.
     doc = SimpleDocTemplate(str(out), pagesize=landscape(A4), leftMargin=1.6 * cm,
                             rightMargin=1.6 * cm, topMargin=1.6 * cm, bottomMargin=1.6 * cm,
                             title="PAS — Diabète silencieux", author="Moise Masson")
+    # st est la « story » : la liste des blocs, complétée section par section avec += et append
     st = cover("Plan d'Action et de Suivi (PAS)",
                "Projet de fin d'études — Diabète silencieux : démasquer la maladie en 10 questions",
                [["Version", "1.0 — 25 octobre 2026"],
@@ -327,6 +398,8 @@ def build_pas():
         "Application : Streamlit ; hébergement Streamlit Community Cloud ou Hugging Face Spaces ; code sur GitHub.",
         "Rédaction : Word ou LaTeX (Overleaf) ; gestion bibliographique Zotero.",
     ])
+    # build() découpe la story en pages ; la page de garde n'a pas de pied de page
+    # (fonction qui ne fait rien), les suivantes reçoivent le pied de page « PAS ».
     doc.build(st, onFirstPage=lambda c, d: None, onLaterPages=footer("PAS"))
     return out
 
@@ -335,14 +408,21 @@ def build_pas():
 # 2) Documentation technique
 # =========================================================================================
 def fmt(x, d=3):
+    """Formate un nombre avec d décimales et une virgule décimale (usage français)."""
     return f"{x:.{d}f}".replace(".", ",")
 
 
 def pct(x, d=1):
+    """Formate une proportion (0,139) en pourcentage français (« 13,9 % »)."""
     return f"{100 * x:.{d}f} %".replace(".", ",")
 
 
 def load_results():
+    """Lit les tables CSV et fichiers JSON produits par main.py.
+
+    Renvoie un dictionnaire nom -> DataFrame ou dict ; la valeur est None si le fichier
+    n'existe pas encore, ce qui permet de générer un document partiel.
+    """
     r = {}
     for name in ["eda_qualite", "comparaison_modeles", "importance_variables",
                  "courbe_questions_performance", "evaluation_test", "eda_khi2", "eda_spearman_cible"]:
@@ -355,11 +435,18 @@ def load_results():
 
 
 def build_doc():
+    """Génère docs/Documentation_technique.pdf (A4 portrait) et renvoie son chemin.
+
+    Les tableaux et chiffres sont lus dans les résultats du pipeline (load_results) ; chaque
+    section dont les fichiers manquent est simplement omise ou remplacée par un message.
+    """
     R = load_results()
     out = DOCS / "Documentation_technique.pdf"
     doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm,
                             topMargin=1.7 * cm, bottomMargin=1.7 * cm,
                             title="Documentation technique — Diabète silencieux", author="Moise Masson")
+    # Largeur utile du texte = largeur A4 moins les deux marges de 1,8 cm ; elle sert à
+    # dimensionner tableaux et figures (ReportLab mesure en points : 1 cm ≈ 28,35 pt).
     W = A4[0] - 3.6 * cm
     meta, best, sel = R["meta"], R["best"], R["sel"]
     st = cover("Documentation technique",
@@ -444,6 +531,8 @@ python docs/generer_pdf.py             # régénérer le PAS et cette documentat
              "brutes : ce sont des catégories ordonnées codées par des entiers. Par exemple "
              "<font name='DV-M'>Age = 9</font> signifie 60-64 ans, et <font name='DV-M'>GenHlth = 5</font> "
              "une santé « mauvaise » (l'échelle croît avec la dégradation de l'état de santé).", "box")]
+    # Le dictionnaire des données est lu dans diabete/config.py ; un codage de type dict
+    # {code: libellé} est mis à plat en texte « 1 = ... ; 2 = ... ».
     dico = [["Variable", "Signification", "Type", "Codage"]]
     for var, m in C.DATA_DICTIONARY.items():
         cod = m["codage"]
@@ -459,6 +548,7 @@ python docs/generer_pdf.py             # régénérer le PAS et cette documentat
     st.append(table(qs, [3.5 * cm, W - 6.6 * cm, 3.1 * cm], font=7.3))
 
     # ---- 4 EDA
+    # eda_qualite.csv a deux colonnes (indicateur, valeur) : on en fait un dictionnaire
     q = dict(zip(R["eda_qualite"].iloc[:, 0], R["eda_qualite"]["valeur"])) if R["eda_qualite"] is not None else {}
     st += [PageBreak(), P("4. Phase 2 — Analyse exploratoire", "h1"), P("Qualité des données", "h2")]
     if q:
@@ -482,8 +572,10 @@ python docs/generer_pdf.py             # régénérer le PAS et cette documentat
     st += figure(FIG / "01_repartition_cible.png", W * 0.6, "Figure 1 — Répartition de la variable cible")
     st += figure(FIG / "02_taux_par_variable.png", W, "Figure 2 — Taux de diabète par modalité de chaque variable")
     if R["eda_khi2"] is not None:
+        # Jointure des deux tables sur la colonne « variable », puis tri par force d'association
         k = R["eda_khi2"].merge(R["eda_spearman_cible"], on="variable").sort_values("v_cramer", ascending=False)
         rows = [["Variable", "ρ Spearman", "χ²", "ddl", "V de Cramér", "Force"]]
+        # Qualification de la force selon des seuils de V de Cramér fixés pour ce rapport
         for _, r in k.iterrows():
             force = "moyenne" if r.v_cramer >= 0.25 else "faible-moyenne" if r.v_cramer >= 0.17 else \
                 "faible" if r.v_cramer >= 0.1 else "négligeable"
@@ -590,6 +682,7 @@ cross_validate(pipe, X_train, y_train, cv=StratifiedKFold(5, shuffle=True, rando
              "fois au test. Un fichier <font name='DV-M'>outputs/TEST_DEJA_EVALUE.lock</font> empêche une seconde "
              "évaluation involontaire.")]
     st += figure(FIG / "10_choix_seuil.png", W, "Figure 10 — Choix du seuil (prédictions hors-pli, entraînement)")
+    # Tableau comparant les métriques du test au seuil retenu et au seuil par défaut 0,5
     if meta:
         m, m5, ch = meta["metriques_test"], meta["metriques_test_seuil_05"], meta["choix_seuil"]
         st.append(P(f"Seuil retenu : <b>{fmt(ch['seuil'])}</b> (rappel hors-pli {fmt(ch['rappel_oof'])}, "
@@ -626,6 +719,7 @@ cross_validate(pipe, X_train, y_train, cv=StratifiedKFold(5, shuffle=True, rando
         "Choisir le dépôt, la branche <font name='DV-M'>main</font> et le fichier principal "
         "<font name='DV-M'>app/streamlit_app.py</font>. Community Cloud lit d'abord "
         "<font name='DV-M'>app/requirements.txt</font> (dossier du fichier principal), sinon celui de la racine.",
+        # Version de Python de la machine qui génère ce PDF (supposée être celle de l'entraînement)
         "Dans « Advanced settings », choisir la même version de Python que pour l'entraînement "
         f"({sys.version.split()[0][:4]} ici), puis « Deploy ». L'URL a la forme "
         "<font name='DV-M'>https://&lt;nom&gt;.streamlit.app</font>.",
@@ -706,11 +800,14 @@ app_port: 8501
 
 
 # Commentaires d'interprétation des résultats (docs/commentaires.json, facultatif)
+# Ce bloc est au niveau du module : il s'exécute à l'import, donc avant l'appel de build_doc(),
+# qui peut ainsi utiliser RESULT_COMMENTS bien qu'il soit défini plus bas dans le fichier.
 RESULT_COMMENTS: dict[str, str] = {}
 _c = DOCS / "commentaires.json"
 if _c.exists():
     RESULT_COMMENTS = json.loads(_c.read_text(encoding="utf-8"))
 
+# Point d'entrée : génère les deux PDF et affiche leurs chemins
 if __name__ == "__main__":
     DOCS.mkdir(exist_ok=True)
     print(build_pas())
